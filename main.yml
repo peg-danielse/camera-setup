@@ -1,0 +1,6 @@
+- hosts: traffic_cameras
+  become: yes
+  roles:
+    - role: rtsp-server
+    - role: rtsp-cameras
+    - role: user

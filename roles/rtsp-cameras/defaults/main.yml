@@ -1,0 +1,10 @@
+rtsp_base_dir: /opt/rtsp
+rtsp_video_dir: "{{ rtsp_base_dir }}/videos"
+
+rtsp_host: 127.0.0.1
+rtsp_port: 8554
+
+ffmpeg_bin: /usr/bin/ffmpeg
+
+cameras: []
+

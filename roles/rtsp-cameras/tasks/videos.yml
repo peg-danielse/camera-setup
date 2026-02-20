@@ -1,0 +1,16 @@
+- name: Create RTSP directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ rtsp_base_dir }}"
+    - "{{ rtsp_video_dir }}"
+
+- name: Copy video files
+  copy:
+    src: "videos/{{ item.file }}"
+    dest: "{{ rtsp_video_dir }}/{{ item.file }}"
+    mode: "0644"
+  loop: "{{ cameras }}"
+

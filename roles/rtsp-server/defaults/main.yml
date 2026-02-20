@@ -1,0 +1,4 @@
+rtsp_config_file: rtsp-config.yml
+rtsp_port: 8554
+container_name: rtsp-server
+

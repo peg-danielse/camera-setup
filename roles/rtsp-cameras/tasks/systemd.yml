@@ -1,0 +1,8 @@
+- name: Enable and start RTSP camera services
+  systemd:
+    name: "rtsp-{{ item.name }}"
+    enabled: yes
+    state: started
+  loop: "{{ cameras }}"
+
+

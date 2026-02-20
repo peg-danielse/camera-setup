@@ -1,0 +1,9 @@
+# Source - https://stackoverflow.com/a/63031869
+# Posted by Rob van der Leek, modified by community. See post 'Timeline' for change history
+# Retrieved 2026-02-02, License - CC BY-SA 4.0
+
+protocols: [tcp]
+paths:
+  all:
+    source: publisher
+

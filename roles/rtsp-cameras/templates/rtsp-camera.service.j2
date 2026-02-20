@@ -1,0 +1,18 @@
+[Unit]
+Description=RTSP Camera Stream %i
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ffmpeg -re -stream_loop -1 -i /opt/rtsp/videos/{{ item.file }} -c:v libx264 -preset veryfast -tune zerolatency -pix_fmt yuv420p -f rtsp -rtsp_flags listen rtsp://{{ rtsp_host }}:{{ rtsp_port }}/{{ item.name }}
+
+Restart=always
+RestartSec=3
+KillMode=process
+LimitNOFILE=65536
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

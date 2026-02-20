@@ -1,0 +1,16 @@
+
+- name: Install Docker
+  package:
+    name: docker.io
+    state: present
+
+- name: Ensure Docker service is started
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Install Docker Python SDK (required for community.docker modules)
+  package:
+    name: python3-docker
+    state: present

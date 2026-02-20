@@ -1,0 +1,126 @@
+all:
+  children:
+    traffic_cameras:
+      hosts:
+        traffic01:
+          ansible_host: 145.100.135.125
+          ansible_user: blue
+
+          # RTSP server variables
+          rtsp_server_image: aler9/rtsp-simple-server:v1.3.0
+          rtsp_port: 8554
+          rtsp_config_file: rtsp-config.yml
+          container_name: rtsp-server
+
+          # Camera streaming variables
+          rtsp_base_dir: /opt/rtsp
+          rtsp_video_dir: /opt/rtsp/videos
+          rtsp_host: 127.0.0.1
+          ffmpeg_bin: /usr/bin/ffmpeg
+
+          cameras:
+            - name: cam1
+              file: REC-20260126195324-c.mp4
+            - name: cam2
+              file: REC-20260120.mp4
+            - name: cam3
+              file: REC-20260122175133-short.mp4
+
+          users:
+            - username: red01
+              ssh_key_file: red01_id_rsa.pub
+              sudo: yes
+            - username: red02
+              ssh_key_file: red02_id_rsa.pub
+              sudo: yes
+            - username: red03
+              ssh_key_file: red03_id_rsa.pub
+              sudo: yes
+            - username: red04
+              ssh_key_file: red04_id_rsa.pub
+              sudo: yes
+            - username: red05
+              ssh_key_file: red05_id_rsa.pub
+              sudo: yes
+
+        traffic02:
+          ansible_host: 145.100.135.58
+          ansible_userlo: blue
+
+          # RTSP server variables
+          rtsp_server_image: aler9/rtsp-simple-server:v1.3.0
+          rtsp_port: 8554
+          rtsp_config_file: rtsp-config.yml
+          container_name: rtsp-server
+
+          # Camera streaming variables
+          rtsp_base_dir: /opt/rtsp
+          rtsp_video_dir: /opt/rtsp/videos
+          rtsp_host: 127.0.0.1
+          ffmpeg_bin: /usr/bin/ffmpeg
+
+          cameras:
+            - name: cam1
+              file: REC-20260126195324-c.mp4
+            - name: cam2
+              file: REC-20260120.mp4
+            - name: cam3
+              file: REC-20260122175133-short.mp4
+
+          users:
+            - username: red01
+              ssh_key_file: red01_id_rsa.pub
+              sudo: yes
+            - username: red02
+              ssh_key_file: red02_id_rsa.pub
+              sudo: yes
+            - username: red03
+              ssh_key_file: red03_id_rsa.pub
+              sudo: yes
+            - username: red04
+              ssh_key_file: red04_id_rsa.pub
+              sudo: yes
+            - username: red05
+              ssh_key_file: red05_id_rsa.pub
+              sudo: yes
+
+        traffic03:
+          ansible_host: 145.100.135.91
+          ansible_user: blue
+
+          # RTSP server variables
+          rtsp_server_image: aler9/rtsp-simple-server:v1.3.0
+          rtsp_port: 8554
+          rtsp_config_file: rtsp-config.yml
+          container_name: rtsp-server
+
+          # Camera streaming variables
+          rtsp_base_dir: /opt/rtsp
+          rtsp_video_dir: /opt/rtsp/videos
+          rtsp_host: 127.0.0.1
+          ffmpeg_bin: /usr/bin/ffmpeg
+
+          cameras:
+            - name: cam1
+              file: REC-20260126195324-c.mp4
+            - name: cam2
+              file: REC-20260120.mp4
+            - name: cam3
+              file: REC-20260122175133-short.mp4
+
+          users:
+            - username: red01
+              ssh_key_file: red01_id_rsa.pub
+              sudo: yes
+            - username: red02
+              ssh_key_file: red02_id_rsa.pub
+              sudo: yes
+            - username: red03
+              ssh_key_file: red03_id_rsa.pub
+              sudo: yes
+            - username: red04
+              ssh_key_file: red04_id_rsa.pub
+              sudo: yes
+            - username: red05
+              ssh_key_file: red05_id_rsa.pub
+              sudo: yes

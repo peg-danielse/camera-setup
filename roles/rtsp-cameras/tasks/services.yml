@@ -1,0 +1,10 @@
+- name: Install RTSP camera services
+  template:
+    src: rtsp-camera.service.j2
+    dest: "/etc/systemd/system/rtsp-{{ item.name }}.service"
+    mode: "0644"
+  loop: "{{ cameras }}"
+  notify:
+  - Reload systemd
+  - Restart rtsp camera services
+

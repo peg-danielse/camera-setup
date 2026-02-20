@@ -1,0 +1,5 @@
+- import_tasks: install.yml
+- import_tasks: videos.yml
+- import_tasks: services.yml
+- import_tasks: systemd.yml
+# - import_tasks: watchdog.yml

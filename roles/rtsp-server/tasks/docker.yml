@@ -1,0 +1,19 @@
+- name: Ensure RTSP config file exists
+  copy:
+    src: "{{ rtsp_config_file }}"
+    dest: "/opt/rtsp-server/{{ rtsp_config_file }}"
+    mode: "0644"
+
+- name: Run RTSP Docker container
+  community.docker.docker_container:
+    name: "{{ container_name }}"
+    image: "{{ rtsp_server_image }}"
+    state: started
+    restart_policy: always
+    published_ports:
+      - "{{ rtsp_port }}:8554"
+    volumes:
+      - "/opt/rtsp-server/{{ rtsp_config_file }}:/rtsp-simple-server.yml:ro"
+    tty: yes
+    detach: yes
+
