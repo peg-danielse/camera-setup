@@ -4,3 +4,4 @@
     - role: rtsp-server
     - role: rtsp-cameras
     - role: user
+      tags: user

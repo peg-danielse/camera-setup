@@ -13,4 +13,5 @@
     dest: "{{ rtsp_video_dir }}/{{ item.file }}"
     mode: "0644"
   loop: "{{ cameras }}"
+  tags: videos
 

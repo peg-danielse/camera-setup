@@ -45,7 +45,7 @@ all:
 
         traffic02:
           ansible_host: 145.100.135.58
-          ansible_userlo: blue
+          ansible_user: blue
 
           # RTSP server variables
           rtsp_server_image: aler9/rtsp-simple-server:v1.3.0
